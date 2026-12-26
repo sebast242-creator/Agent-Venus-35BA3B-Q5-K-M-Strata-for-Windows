@@ -2,7 +2,7 @@
 
 **Local AI for agent tools, coding and long conversations on Windows.** Run the original inclusionAI Agent-Venus model, using bartowski’s Q5_K_M GGUF and an experimental community conversion for Strata. The kit is separate from the ShaetherLm application.
 
-[**Discover ShaetherLm 1.7.0 and get the Windows kit v1.0 →**](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.7.0) · [SHA-256](https://github.com/sebast242-creator/ShaetherLm/releases/download/1.7.0/ShaetherLm_Strata_Agent-Venus-35BA3B-Q5_K_M_Windows_Kit_v1.0.zip.sha) · [Explore the workspace](https://huggingface.co/spaces/sebast242/ShaetherLm)
+[**Discover ShaetherLm 1.7.0 and get the Windows kit v1.0 →**](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.7.0) · [SHA-256](https://github.com/sebast242-creator/ShaetherLm/releases/download/1.7.0/ShaetherLm_Strata_Agent-Venus-35BA3B-Q5_K_M_Windows_Kit_v1.0.zip.sha) · [Hugging Face model card](https://huggingface.co/sebast242/Agent-Venus-35BA3B-Q5-K-M-STRATA) · [Explore the workspace](https://huggingface.co/spaces/sebast242/ShaetherLm)
 
 ## Configuration
 
