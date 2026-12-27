@@ -46,21 +46,22 @@ In one test through the local API, Agent-Venus identified both buttons and retur
 
 Both profiles use Strata 0.2.44, Control 0.1.96 and q4-lite CUDA 13 engine 0.1.94 with int8 KV, High reasoning and no Loop adapter. The reference PC runs Windows 11. For standalone API use, run `START.cmd` instead of starting Strata from the app. Run only one server at a time.
 
-## Real local session · Text profile
+## Real local session | Vision profile
 
-<a href="images/agent-venus-q5-k-m-console.png"><img src="images/agent-venus-q5-k-m-console.png" alt="Strata Console showing Agent-Venus Q5_K_M running locally at 65.7 tokens per second engine run average, 103190 tokens of context and 15.2 GiB VRAM" width="100%"></a>
+<a href="images/agent-venus-q5-k-m-console.png"><img src="images/agent-venus-q5-k-m-console.png" alt="Strata Console showing Agent-Venus Q5_K_M Vision at 1,595 tok/s live prompt reading and 100.1 tok/s engine run average generation, with a 133K context window" width="100%"></a>
 
-*Click to enlarge the Strata Console capture.*
+*Agent-Venus Q5_K_M Vision. Click to enlarge the Strata Console capture.*
 
 | Observed in the screenshot | Value |
 | --- | ---: |
-| Engine run average (generation) | 65.7 tok/s |
-| Last five requests (generation) | 50.6–64.7 tok/s |
-| Last request context | 103,190 / 133,120 tokens |
-| VRAM usage | 15.2 / 15.9 GiB |
-| Total system RAM usage | 28.1 / 31.9 GiB |
+| Live prompt reading | 1,595 tok/s |
+| Engine run average (generation) | 100.1 tok/s |
+| Last five requests (generation) | 76.8-114.7 tok/s |
+| Live request context | 87,509 / 133,120 tokens |
+| VRAM usage | 15.7 / 15.9 GiB |
+| Total system RAM usage | 28.3 / 31.9 GiB |
 
-This is a real session snapshot with XHigh reasoning and substantial prompt-cache reuse, not a standardized benchmark or a guarantee of speed on another machine. The starter profile uses High reasoning.
+This is a real session snapshot with XHigh reasoning and substantial prompt-cache reuse, not a standardized benchmark or a guarantee of speed on another machine. The Vision starter profile uses 65,536 tokens and High reasoning; the session shown uses a manually configured 133,120-token context.
 
 ## Real-world coding test: Godot
 
