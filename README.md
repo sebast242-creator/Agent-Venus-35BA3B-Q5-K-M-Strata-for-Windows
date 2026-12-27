@@ -42,6 +42,15 @@ This is a real session snapshot with XHigh reasoning and substantial prompt-cach
 
 [English illustrated guide](https://github.com/sebast242-creator/ShaetherLm/blob/main/ShaetherLm_V1.7.0_Guide_EN.pdf) · [Guide français](https://github.com/sebast242-creator/ShaetherLm/blob/main/ShaetherLm_V1.7.0_Guide_FR.pdf)
 
+## Vision and computer use (upstream Agent-Venus)
+
+The original Agent-Venus model is multimodal and is trained for screenshot-based computer use. The kit's included README links to the upstream model and GGUF repository. For the visual capabilities and desktop action tools, see:
+
+- **Vision:** [original model and setup](https://huggingface.co/inclusionAI/Agent-Venus-35BA3B) · [GGUF vision projector (F16)](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF/blob/c851f85043b1b617f42638578c31ad9e7c210896/mmproj-Agent-Venus-35BA3B-f16.gguf) · [BF16 projector](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF/blob/c851f85043b1b617f42638578c31ad9e7c210896/mmproj-Agent-Venus-35BA3B-bf16.gguf).
+- **Computer use (CUA):** [official Agent-Venus CUA skill](https://github.com/inclusionAI/Agent-Venus/blob/main/skills/agent-venus-cua/SKILL.md) · [19 desktop tool definitions](https://github.com/inclusionAI/Agent-Venus/blob/main/codebook/osworld-verified/tools.json). The upstream guide includes a synthetic blue-button test that checks structured coordinates without clicking anything on the real desktop.
+
+These are capabilities of the upstream model, available through a compatible multimodal runtime and a separately integrated, user-authorized desktop tool executor. **The current ShaetherLm Strata Windows kit v1.0 is text-only; it does not install a projector or expose these desktop tools.** Native vision and desktop control have not yet been validated in this kit. Keep Read images off when using this particular server.
+
 <details>
 <summary>Conversion, integrity and recovery</summary>
 
