@@ -1,5 +1,7 @@
 # Agent-Venus 35BA3B · Q5_K_M · ShaetherLm Kit for Strata on Windows
 
+**35B parameters (3B active) | 16 GB VRAM | 32 GB RAM | 133K context.**
+
 **Local AI for agent tools, coding and long conversations on Windows.** Run the original inclusionAI Agent-Venus model, using bartowski’s Q5_K_M GGUF and an experimental community conversion for Strata. The kit is separate from the ShaetherLm application.
 
 [**Discover ShaetherLm 1.7.0 and get the Windows kit v1.0 →**](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.7.0) · [SHA-256](https://github.com/sebast242-creator/ShaetherLm/releases/download/1.7.0/ShaetherLm_Strata_Agent-Venus-35BA3B-Q5_K_M_Windows_Kit_v1.0.zip.sha) · [Hugging Face model card](https://huggingface.co/sebast242/Agent-Venus-35BA3B-Q5-K-M-STRATA) · [Explore the workspace](https://huggingface.co/spaces/sebast242/ShaetherLm)
@@ -32,6 +34,10 @@
 | Total system RAM usage | 28.1 / 31.9 GiB |
 
 This is a real session snapshot with XHigh reasoning and substantial prompt-cache reuse, not a standardized benchmark or a guarantee of speed on another machine. The starter profile uses High reasoning.
+
+## Real-world coding test: Godot
+
+In a local ShaetherLm session, Agent-Venus Q5_K_M extended an existing 3D reconstruction of the Great Pyramid of Giza from a 35 m to a 50 m descending passage, preserving the exterior, entrance and collisions. The next task added warm lighting and moved the player spawn closer to the entrance. Both changes were verified with actual player movement, automated checks and a manual F5 playtest, in approximately 14 and 12 minutes respectively. This is a practical example with an existing project and reusable tools, not a standardized coding benchmark.
 
 ## Get started
 
