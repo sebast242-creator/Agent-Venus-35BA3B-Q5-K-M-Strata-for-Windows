@@ -48,20 +48,20 @@ The current Vision kit uses Strata 0.2.45, Control 0.1.97 and q4-lite CUDA 13 en
 
 ## Real local session | Vision profile
 
-<a href="images/agent-venus-q5-k-m-console.png"><img src="images/agent-venus-q5-k-m-console.png" alt="Strata Console showing Agent-Venus Q5_K_M Vision at 1,595 tok/s live prompt reading and 100.1 tok/s engine run average generation, with a 133K context window" width="100%"></a>
+<a href="images/agent-venus-q5-k-m-console.png"><img src="images/agent-venus-q5-k-m-console.png" alt="Strata Console showing Agent-Venus Q5_K_M Vision at 860.8 tok/s live prompt reading and 83.7 tok/s engine run average generation, with a 138,240-token context window" width="100%"></a>
 
 *Agent-Venus Q5_K_M Vision. Click to enlarge the Strata Console capture.*
 
 | Observed in the screenshot | Value |
 | --- | ---: |
-| Live prompt reading | 1,595 tok/s |
-| Engine run average (generation) | 100.1 tok/s |
-| Last five requests (generation) | 76.8-114.7 tok/s |
-| Live request context | 87,509 / 133,120 tokens |
+| Live prompt reading | 860.8 tok/s |
+| Engine run average (generation) | 83.7 tok/s |
+| Last five requests (generation) | 60.2-92.9 tok/s |
+| Live request context | 61,815 / 138,240 tokens |
 | VRAM usage | 15.7 / 15.9 GiB |
 | Total system RAM usage | 28.3 / 31.9 GiB |
 
-This is a real session snapshot with XHigh reasoning and substantial prompt-cache reuse, not a standardized benchmark or a guarantee of speed on another machine. The Vision starter profile uses 65,536 tokens and High reasoning; the session shown uses a manually configured 133,120-token context.
+This is a real session snapshot with XHigh reasoning and substantial prompt-cache reuse, not a standardized benchmark or a guarantee of speed on another machine. The Vision starter profile uses 65,536 tokens and High reasoning; the session shown uses a manually configured 138,240-token context on engine 0.1.97 (Strata 0.2.45).
 
 ## Real-world coding test: Godot
 
