@@ -44,7 +44,7 @@ In one test through the local API, Agent-Venus identified both buttons and retur
 | Local API | `http://127.0.0.1:8200/v1` | `http://127.0.0.1:8199/v1` |
 | Model ID | `agent-venus-35ba3b-q5-k-m-vision` | `agent-venus-35ba3b-q5-k-m` |
 
-Both profiles use Strata 0.2.44, Control 0.1.96 and q4-lite CUDA 13 engine 0.1.94 with int8 KV, High reasoning and no Loop adapter. The reference PC runs Windows 11. For standalone API use, run `START.cmd` instead of starting Strata from the app. Run only one server at a time.
+The current Vision kit uses Strata 0.2.45, Control 0.1.97 and q4-lite CUDA 13 engine 0.1.97 with int8 KV, High reasoning and no Loop adapter. The previously released text kit used Strata 0.2.44, Control 0.1.96 and q4-lite CUDA 13 engine 0.1.94; it remains a legacy profile. The reference PC runs Windows 11. For standalone API use, run `START.cmd` instead of starting Strata from the app. Run only one server at a time.
 
 ## Real local session | Vision profile
 
@@ -88,7 +88,7 @@ Use `START.cmd --check` to validate the launch plan without loading the GPU. See
 ## Credits and sources
 
 - [Original inclusionAI Agent-Venus-35BA3B](https://huggingface.co/inclusionAI/Agent-Venus-35BA3B) · [bartowski GGUF, pinned revision](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF/tree/c851f85043b1b617f42638578c31ad9e7c210896) · both model cards declare Apache 2.0.
-- [Strata 0.2.44](https://github.com/Niko1221/Strata/releases/tag/v0.2.44) · [q4-lite CUDA 13 engine 0.1.94](https://github.com/Niko1221/Strata/releases/tag/v0.2.42).
+- [Strata 0.2.45](https://github.com/Niko1221/Strata/releases/tag/v0.2.45) · [Control and q4-lite CUDA 13 engine 0.1.97](https://github.com/Niko1221/Strata/releases/tag/v0.2.45).
 - [ShaetherLm](https://github.com/sebast242-creator/ShaetherLm) · optional proprietary freeware client.
 
 Community deployment kit prepared by **Sébast242**. Upstream projects remain credited to their respective authors.
