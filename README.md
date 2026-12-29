@@ -4,7 +4,7 @@
 
 Run Agent-Venus locally with Strata for coding, agent tools and long conversations. The **Vision kit** also reads screenshots and images on your PC. Its BF16 image encoder runs on the CPU to leave more GPU memory for text generation.
 
-[**Get ShaetherLm 1.7.0 and the Vision kit →**](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.7.0) · [Hugging Face model card](https://huggingface.co/sebast242/Agent-Venus-35BA3B-Q5-K-M-STRATA) · [Explore the workspace](https://huggingface.co/spaces/sebast242/ShaetherLm)
+[**Get ShaetherLm 1.8.0 and the Vision kit →**](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.8.0) · [Hugging Face model card](https://huggingface.co/sebast242/Agent-Venus-35BA3B-Q5-K-M-STRATA) · [Explore the workspace](https://huggingface.co/spaces/sebast242/ShaetherLm)
 
 ## Install Vision v1.0
 
@@ -17,23 +17,23 @@ In the release assets, choose the ZIP ending in **`_VISION_Windows_Kit_v1.0.zip`
 
 **Reusing the text kit?** Enter its installed root folder when prompted. Vision reads the existing weights in place, so keep both folders. The servers have separate settings, logs and expert caches.
 
-**Only need text?** Use the same Vision kit and leave **Read images** off. The older text kit is only needed if you choose to reuse its weights. [Vision SHA-256](https://github.com/sebast242-creator/ShaetherLm/releases/download/1.7.0/ShaetherLm_Strata_Agent-Venus-35BA3B-Q5_K_M_VISION_Windows_Kit_v1.0.zip.sha)
+**Only need text?** Use the same Vision kit and leave **Read images** off. The older text kit is only needed if you choose to reuse its weights. [Vision SHA-256](https://github.com/sebast242-creator/ShaetherLm/releases/download/1.8.0/ShaetherLm_Strata_Agent-Venus-35BA3B-Q5_K_M_VISION_Windows_Kit_v1.0.zip.sha)
 
 ## Connect ShaetherLm
 
-1. Download `ShaetherLm.1.7.0.exe` separately from the [release](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.7.0). Use the build that displays **On · Strata only (local)** under **Read images**.
+1. Download `ShaetherLm.1.8.0.exe` separately from the [release](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.8.0). Use the build that displays **On · Strata only (local)** under **Read images**.
 2. Wait for the installer to verify the files and check the launch plan. Stop any running Strata server. In **Settings → Connection → Strata**, choose the Vision kit folder.
 3. For Vision, check **Read images**, review the context and memory settings, then start Strata. Once ready, attach an image in chat or use `see_image` in a test workspace.
 
 **Image privacy** · With Read images on, both paths use local Strata. If local analysis fails, ShaetherLm reports the error without sending the image to Groq. With the box off, image analysis uses Groq's cloud service and requires an API key. Keep it off for the text kit.
 
-[English illustrated guide](https://github.com/sebast242-creator/ShaetherLm/blob/main/ShaetherLm_V1.7.0_Guide_EN.pdf) · [Guide français](https://github.com/sebast242-creator/ShaetherLm/blob/main/ShaetherLm_V1.7.0_Guide_FR.pdf)
+[English illustrated guide](https://github.com/sebast242-creator/ShaetherLm/blob/main/ShaetherLm_V1.8.0_Guide_EN.pdf) · [Guide français](https://github.com/sebast242-creator/ShaetherLm/blob/main/ShaetherLm_V1.8.0_Guide_FR.pdf)
 
 ## Try the blue button test
 
 Attach `diagnostics/TEST-VISION.png` from the Vision kit and ask for the pixel coordinates of the blue button's center in the 800 × 480 image.
 
-In one test through the local API, Agent-Venus identified both buttons and returned **(590, 160)**, the exact center of the blue button. Generation reached **79 tok/s** on that request with the BF16 projector on the CPU and no Groq call. This was a single image test. The kit does not control the desktop or click buttons.
+In one test through the local API, Agent-Venus identified both buttons and returned **(590, 160)**, the exact center of the blue button. Generation reached **79 tok/s** on that request with the BF16 projector on the CPU and no Groq call. This was a single image test. The kit alone does not control the desktop or click buttons. ShaetherLm 1.8.0 provides Agent Desktop for this Vision profile; see [Try Agent Desktop](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.8.0#try-agent-desktop).
 
 ## Vision and legacy text profiles
 
