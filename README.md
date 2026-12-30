@@ -2,13 +2,13 @@
 
 **35B parameters · 3B active · Tested on an RTX 5070 Ti with 16 GB VRAM and 32 GB RAM**
 
-Run Agent-Venus locally with Strata for coding, agent tools and long conversations. The **Vision kit** also reads screenshots and images on your PC. Its BF16 image encoder runs on the CPU to leave more GPU memory for text generation.
+Run Agent-Venus locally with Strata for coding, agent tools and long conversations. The **Vision kit** also reads screenshots and images on your PC. The BF16 image encoder uses dynamic GPU vision by default, with local CPU fallback when needed.
 
 [**Get ShaetherLm 1.8.0 and the Vision kit →**](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.8.0) · [Hugging Face model card](https://huggingface.co/sebast242/Agent-Venus-35BA3B-Q5-K-M-STRATA) · [Explore the workspace](https://huggingface.co/spaces/sebast242/ShaetherLm)
 
-## Install Vision v1.0
+## Install Vision v1.1
 
-In the release assets, choose the ZIP ending in **`_VISION_Windows_Kit_v1.0.zip`**. Extract it into a **new folder** on an SSD. Choose one installation method.
+In the release assets, choose the ZIP ending in **`_VISION_Windows_Kit_v1.1.zip`**. Extract it into a **new folder** on an SSD. Choose one installation method.
 
 | Your setup | Run in the new Vision folder | Download | Free SSD space |
 | --- | --- | ---: | ---: |
@@ -17,7 +17,7 @@ In the release assets, choose the ZIP ending in **`_VISION_Windows_Kit_v1.0.zip`
 
 **Reusing the text kit?** Enter its installed root folder when prompted. Vision reads the existing weights in place, so keep both folders. The servers have separate settings, logs and expert caches.
 
-**Only need text?** Use the same Vision kit and leave **Read images** off. The older text kit is only needed if you choose to reuse its weights. [Vision SHA-256](https://github.com/sebast242-creator/ShaetherLm/releases/download/1.8.0/ShaetherLm_Strata_Agent-Venus-35BA3B-Q5_K_M_VISION_Windows_Kit_v1.0.zip.sha)
+**Only need text?** Use the same Vision kit and leave **Read images** off. The older text kit is only needed if you choose to reuse its weights. [Vision SHA-256](https://github.com/sebast242-creator/ShaetherLm/releases/download/1.8.0/ShaetherLm_Strata_Agent-Venus-35BA3B-Q5_K_M_VISION_Windows_Kit_v1.1.zip.sha)
 
 ## Connect ShaetherLm
 
@@ -40,11 +40,11 @@ In one test through the local API, Agent-Venus identified both buttons and retur
 | | Vision | Text (previously installed) |
 | --- | --- | --- |
 | Context | 65,536 tokens | 133,120 tokens |
-| Image encoder | BF16 · 4 CPU threads · 512 image tokens | None |
+| Image encoder | BF16 · dynamic GPU (CPU fallback) · 512 image tokens | None |
 | Local API | `http://127.0.0.1:8200/v1` | `http://127.0.0.1:8199/v1` |
 | Model ID | `agent-venus-35ba3b-q5-k-m-vision` | `agent-venus-35ba3b-q5-k-m` |
 
-The current Vision kit uses Strata 0.2.45, Control 0.1.97 and q4-lite CUDA 13 engine 0.1.97 with int8 KV, High reasoning and no Loop adapter. The previously released text kit used Strata 0.2.44, Control 0.1.96 and q4-lite CUDA 13 engine 0.1.94; it remains a legacy profile. The reference PC runs Windows 11. For standalone API use, run `START.cmd` instead of starting Strata from the app. Run only one server at a time.
+The current Vision kit uses Strata 0.2.47, Control 0.1.99 and q4-lite CUDA 13 engine 0.1.99 with int8 KV, High reasoning and no Loop adapter. The previously released text kit used Strata 0.2.44, Control 0.1.96 and q4-lite CUDA 13 engine 0.1.94; it remains a legacy profile. The reference PC runs Windows 11. For standalone API use, run `START.cmd` instead of starting Strata from the app. Run only one server at a time.
 
 ## Real local session | Vision profile
 
@@ -89,7 +89,7 @@ Use `START.cmd --check` to validate the launch plan without loading the GPU. See
 ## Credits and sources
 
 - [Original inclusionAI Agent-Venus-35BA3B](https://huggingface.co/inclusionAI/Agent-Venus-35BA3B) · [bartowski GGUF, pinned revision](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF/tree/c851f85043b1b617f42638578c31ad9e7c210896) · both model cards declare Apache 2.0.
-- [Strata 0.2.45](https://github.com/Niko1221/Strata/releases/tag/v0.2.45) · [Control and q4-lite CUDA 13 engine 0.1.97](https://github.com/Niko1221/Strata/releases/tag/v0.2.45).
+- [Strata 0.2.47](https://github.com/Niko1221/Strata/releases/tag/v0.2.47) · [Control and q4-lite CUDA 13 engine 0.1.99](https://github.com/Niko1221/Strata/releases/tag/v0.2.47).
 - [ShaetherLm](https://github.com/sebast242-creator/ShaetherLm) · optional proprietary freeware client.
 
 Community deployment kit prepared by **Sébast242**. Upstream projects remain credited to their respective authors.
