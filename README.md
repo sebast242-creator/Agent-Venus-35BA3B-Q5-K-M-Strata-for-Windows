@@ -6,9 +6,11 @@ Run Agent-Venus locally with Strata for coding, agent tools and long conversatio
 
 [**Get ShaetherLm 1.8.0 and the Vision kit →**](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.8.0) · [Hugging Face model card](https://huggingface.co/sebast242/Agent-Venus-35BA3B-Q5-K-M-STRATA) · [Explore the workspace](https://huggingface.co/spaces/sebast242/ShaetherLm)
 
-## Install Vision v1.1
+## Install Vision v1.2
 
-In the release assets, choose the ZIP ending in **`_VISION_Windows_Kit_v1.1.zip`**. Extract it into a **new folder** on an SSD. Choose one installation method.
+**Current kit: Strata 0.2.48 · Control & q4-lite CUDA 13 engine 0.1.100.**
+
+In the release assets, choose the ZIP ending in **`_VISION_Windows_Kit_v1.2.zip`**. Extract it into a **new folder** on an SSD. Choose one installation method.
 
 | Your setup | Run in the new Vision folder | Download | Free SSD space |
 | --- | --- | ---: | ---: |
@@ -17,7 +19,7 @@ In the release assets, choose the ZIP ending in **`_VISION_Windows_Kit_v1.1.zip`
 
 **Reusing the text kit?** Enter its installed root folder when prompted. Vision reads the existing weights in place, so keep both folders. The servers have separate settings, logs and expert caches.
 
-**Only need text?** Use the same Vision kit and leave **Read images** off. The older text kit is only needed if you choose to reuse its weights. [Vision SHA-256](https://github.com/sebast242-creator/ShaetherLm/releases/download/1.8.0/ShaetherLm_Strata_Agent-Venus-35BA3B-Q5_K_M_VISION_Windows_Kit_v1.1.zip.sha)
+**Only need text?** Use the same Vision kit and leave **Read images** off. The older text kit is only needed if you choose to reuse its weights. [Vision SHA-256](https://github.com/sebast242-creator/ShaetherLm/releases/download/1.8.0/ShaetherLm_Strata_Agent-Venus-35BA3B-Q5_K_M_VISION_Windows_Kit_v1.2.zip.sha)
 
 ## Connect ShaetherLm
 
@@ -35,6 +37,8 @@ Attach `diagnostics/TEST-VISION.png` from the Vision kit and ask for the pixel c
 
 In one test through the local API, Agent-Venus identified both buttons and returned **(590, 160)**, the exact center of the blue button. Generation reached **79 tok/s** on that request with the BF16 projector on the CPU and no Groq call. This was a single image test. The kit alone does not control the desktop or click buttons. ShaetherLm 1.8.0 provides Agent Desktop for this Vision profile; see [Try Agent Desktop](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.8.0#try-agent-desktop).
 
+A December 31 functional test with kit v1.2 and the GPU projector also returned the exact blue-button center. The projector released its VRAM after encoding. This verifies image input, not comparative throughput.
+
 ## Vision and legacy text profiles
 
 | | Vision | Text (previously installed) |
@@ -44,7 +48,7 @@ In one test through the local API, Agent-Venus identified both buttons and retur
 | Local API | `http://127.0.0.1:8200/v1` | `http://127.0.0.1:8199/v1` |
 | Model ID | `agent-venus-35ba3b-q5-k-m-vision` | `agent-venus-35ba3b-q5-k-m` |
 
-The current Vision kit uses Strata 0.2.47, Control 0.1.99 and q4-lite CUDA 13 engine 0.1.99 with int8 KV, High reasoning and no Loop adapter. The previously released text kit used Strata 0.2.44, Control 0.1.96 and q4-lite CUDA 13 engine 0.1.94; it remains a legacy profile. The reference PC runs Windows 11. For standalone API use, run `START.cmd` instead of starting Strata from the app. Run only one server at a time.
+The current Vision kit uses Strata 0.2.48, Control 0.1.100 and q4-lite CUDA 13 engine 0.1.100 with int8 KV, High reasoning, dynamic GPU Vision (CPU fallback) and no Loop adapter. Idle conversation SSD persistence is no longer enabled by default. The previously released text kit used Strata 0.2.44, Control 0.1.96 and q4-lite CUDA 13 engine 0.1.94; it remains a legacy profile. The reference PC runs Windows 11. For standalone API use, run `START.cmd` instead of starting Strata from the app. Run only one server at a time.
 
 ## Real local session | Vision profile
 
@@ -89,7 +93,7 @@ Use `START.cmd --check` to validate the launch plan without loading the GPU. See
 ## Credits and sources
 
 - [Original inclusionAI Agent-Venus-35BA3B](https://huggingface.co/inclusionAI/Agent-Venus-35BA3B) · [bartowski GGUF, pinned revision](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF/tree/c851f85043b1b617f42638578c31ad9e7c210896) · both model cards declare Apache 2.0.
-- [Strata 0.2.47](https://github.com/Niko1221/Strata/releases/tag/v0.2.47) · [Control and q4-lite CUDA 13 engine 0.1.99](https://github.com/Niko1221/Strata/releases/tag/v0.2.47).
+- [Strata 0.2.48](https://github.com/Niko1221/Strata/releases/tag/v0.2.48) · [Control and q4-lite CUDA 13 engine 0.1.100](https://github.com/Niko1221/Strata/releases/tag/v0.2.48).
 - [ShaetherLm](https://github.com/sebast242-creator/ShaetherLm) · optional proprietary freeware client.
 
 Community deployment kit prepared by **Sébast242**. Upstream projects remain credited to their respective authors.
