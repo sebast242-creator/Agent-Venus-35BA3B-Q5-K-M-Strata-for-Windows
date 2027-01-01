@@ -6,20 +6,20 @@ Run Agent-Venus locally with Strata for coding, agent tools and long conversatio
 
 [**Get ShaetherLm 1.8.0 and the Vision kit →**](https://github.com/sebast242-creator/ShaetherLm/releases/tag/1.8.0) · [Hugging Face model card](https://huggingface.co/sebast242/Agent-Venus-35BA3B-Q5-K-M-STRATA) · [Explore the workspace](https://huggingface.co/spaces/sebast242/ShaetherLm)
 
-## Install Vision v1.2
+## Install Vision v1.3
 
-**Current kit: Strata 0.2.48 · Control & q4-lite CUDA 13 engine 0.1.100.**
+**Current kit: Strata 0.2.49 · Control & q4-lite CUDA 13 engine 0.1.101.**
 
-In the release assets, choose the ZIP ending in **`_VISION_Windows_Kit_v1.2.zip`**. Extract it into a **new folder** on an SSD. Choose one installation method.
+In the release assets, choose the ZIP ending in **`_VISION_Windows_Kit_v1.3.zip`**. Extract it into a **new folder** on an SSD. Choose one installation method.
 
 | Your setup | Run in the new Vision folder | Download | Free SSD space |
 | --- | --- | ---: | ---: |
-| Starting from scratch | `INSTALL.cmd` | ~43.3 GB | 115 GiB |
-| Already using the Agent-Venus Q5_K_M text kit | `REUSE-TEXT-KIT.cmd` | ~1.53 GB | 5 GiB |
+| Starting from scratch | `INSTALL.cmd` | ~43.45 GB | 115 GiB |
+| Already using a complete Agent-Venus Q5_K_M text or Vision kit | `REUSE-TEXT-KIT.cmd` | ~1.68 GB | 5 GiB |
 
-**Reusing the text kit?** Enter its installed root folder when prompted. Vision reads the existing weights in place, so keep both folders. The servers have separate settings, logs and expert caches.
+**Reusing an existing text or Vision kit?** Enter the installed root folder containing the original GGUF and prepared weights when prompted. Vision reads the existing weights in place, so keep both folders. The servers have separate settings, logs and expert caches.
 
-**Only need text?** Use the same Vision kit and leave **Read images** off. The older text kit is only needed if you choose to reuse its weights. [Vision SHA-256](https://github.com/sebast242-creator/ShaetherLm/releases/download/1.8.0/ShaetherLm_Strata_Agent-Venus-35BA3B-Q5_K_M_VISION_Windows_Kit_v1.2.zip.sha)
+**Only need text?** Use the same Vision kit and leave **Read images** off. The older text kit is only needed if you choose to reuse its weights. [Vision SHA-256](https://github.com/sebast242-creator/ShaetherLm/releases/download/1.8.0/ShaetherLm_Strata_Agent-Venus-35BA3B-Q5_K_M_VISION_Windows_Kit_v1.3.zip.sha)
 
 ## Connect ShaetherLm
 
@@ -48,7 +48,22 @@ A December 31 functional test with kit v1.2 and the GPU projector also returned 
 | Local API | `http://127.0.0.1:8200/v1` | `http://127.0.0.1:8199/v1` |
 | Model ID | `agent-venus-35ba3b-q5-k-m-vision` | `agent-venus-35ba3b-q5-k-m` |
 
-The current Vision kit uses Strata 0.2.48, Control 0.1.100 and q4-lite CUDA 13 engine 0.1.100 with int8 KV, High reasoning, dynamic GPU Vision (CPU fallback) and no Loop adapter. Idle conversation SSD persistence is no longer enabled by default. The previously released text kit used Strata 0.2.44, Control 0.1.96 and q4-lite CUDA 13 engine 0.1.94; it remains a legacy profile. The reference PC runs Windows 11. For standalone API use, run `START.cmd` instead of starting Strata from the app. Run only one server at a time.
+The current Vision kit uses Strata 0.2.49, Control 0.1.101 and q4-lite CUDA 13 engine 0.1.101 with int8 KV, High reasoning, dynamic GPU Vision (CPU fallback) and no Loop adapter. Idle conversation SSD persistence is no longer enabled by default. The previously released text kit used Strata 0.2.44, Control 0.1.96 and q4-lite CUDA 13 engine 0.1.94; it remains a legacy profile. The reference PC runs Windows 11. For standalone API use, run `START.cmd` instead of starting Strata from the app. Run only one server at a time.
+
+**Current kit validation:** offline package and launch-plan checks; this does not establish GPU inference performance.
+
+## Local engine comparison · 0.2.47 → 0.2.49
+
+Windows, RTX 5070 Ti (16 GB), 32 GB RAM, 138,240-token configured context. Three synthetic visible-response requests per version, roughly 12K prompt tokens and 384 generated tokens each, deterministic sampling; one run per version. Engine time excludes startup.
+
+| Metric | 0.2.47 | 0.2.49 |
+| --- | ---: | ---: |
+| Prompt reading (tok/s) | 1,143.4 | 1,391.1 |
+| Generation (tok/s) | 99.3 | 91.5 |
+| Total engine time (s) | 43.1 | 38.5 |
+| CPU vision (one image, s) | 9.17 | 10.50 |
+
+GPU vision and dual-GPU performance were not measured; these observations do not measure answer quality or long-context retention. Keep a saved older kit if it performs better on your hardware.
 
 ## Real local session | Vision profile
 
@@ -93,7 +108,7 @@ Use `START.cmd --check` to validate the launch plan without loading the GPU. See
 ## Credits and sources
 
 - [Original inclusionAI Agent-Venus-35BA3B](https://huggingface.co/inclusionAI/Agent-Venus-35BA3B) · [bartowski GGUF, pinned revision](https://huggingface.co/bartowski/Agent-Venus-35BA3B-GGUF/tree/c851f85043b1b617f42638578c31ad9e7c210896) · both model cards declare Apache 2.0.
-- [Strata 0.2.48](https://github.com/Niko1221/Strata/releases/tag/v0.2.48) · [Control and q4-lite CUDA 13 engine 0.1.100](https://github.com/Niko1221/Strata/releases/tag/v0.2.48).
+- [Strata 0.2.49](https://github.com/Niko1221/Strata/releases/tag/v0.2.49) · [Control and q4-lite CUDA 13 engine 0.1.101](https://github.com/Niko1221/Strata/releases/tag/v0.2.49).
 - [ShaetherLm](https://github.com/sebast242-creator/ShaetherLm) · optional proprietary freeware client.
 
 Community deployment kit prepared by **Sébast242**. Upstream projects remain credited to their respective authors.
